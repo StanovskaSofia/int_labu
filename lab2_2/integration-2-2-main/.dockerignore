@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+.pytest_cache/
+# the seal must never enter the build context!
+secrets/          

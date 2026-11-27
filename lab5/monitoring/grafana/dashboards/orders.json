@@ -1,0 +1,31 @@
+{
+  "title": "Orders",
+  "uid": "orders",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": { "from": "now-5m", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "timeseries", "title": "Orders per second by status",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "refId": "A", "legendFormat": "{{status}}",
+        "expr": "sum by (status) (rate(orders_total[1m]))" }]
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "Pricing latency p95",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] },
+      "targets": [{ "refId": "A",
+        "expr": "histogram_quantile(0.95, sum by (le) (rate(pricing_seconds_bucket[5m])))" }]
+    },
+    {
+      "id": 3, "type": "stat", "title": "SLI: priced within 5 seconds",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 8 },
+      "fieldConfig": { "defaults": { "unit": "percentunit" }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "refId": "A",
+        "expr": "sum(rate(pricing_seconds_bucket{le=\"5.0\"}[5m])) / sum(rate(pricing_seconds_count[5m]))" }]
+    }
+  ]
+}

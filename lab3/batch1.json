@@ -1,0 +1,11 @@
+﻿[
+    {
+        "overall_qual":  7,
+        "total_bsmt_sf":  800,
+        "client_name":  "Test",
+        "garage_area":  400,
+        "ms_zoning":  "RL",
+        "gr_liv_area":  1500,
+        "year_built":  2000
+    }
+]
